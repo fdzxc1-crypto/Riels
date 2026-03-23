@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jasteb RieLL Store | Gacha Hoki Sultan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c12;
+            min-height: 100vh;
+            color: #f0f3ff;
+            line-height: 1.5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Keren - Animated Gradient + Glow */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 70, 150, 0.2), rgba(0, 200, 255, 0.05)),
+                        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, #0b1120 0%, #101624 40%, #1b1f2f 100%);
+            z-index: -3;
+        }
+
+        /* Animated Orb Effect */
+        .bg-orb {
+            position: fixed;
+            width: 60vmax;
+            height: 60vmax;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,80,150,0.25) 0%, rgba(80,150,255,0) 70%);
+            filter: blur(100px);
+            top: -20vh;
+            right: -20vw;
+            z-index: -1;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+
+        .bg-orb2 {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            background: radial-gradient(circle, rgba(0,200,255,0.2) 0%, rgba(20,30,80,0) 70%);
+            filter: blur(120px);
+            bottom: -30vh;
+            left: -20vw;
+            z-index: -1;
+            animation: floatOrb2 22s infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(-8%, 10%) scale(1.2); opacity: 0.7; }
+        }
+        @keyframes floatOrb2 {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0.3; }
+            100% { transform: translate(5%, -8%) scale(1.3); opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 1.8rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(15, 20, 35, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: all 0.2s ease;
+        }
+
+        /* Header Styles */
+        .store-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem 1.5rem;
+        }
+
+        .title-glow {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFF8E7, #FFD966, #FFA559);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(255,165,80,0.5);
+            letter-spacing: -0.5px;
+        }
+
+        .subhead {
+            font-weight: 500;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .tagline {
+            background: linear-gradient(120deg, #ffb347, #ff6b6b);
+            padding: 1rem;
+            border-radius: 2rem;
+            margin: 1.2rem 0;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Two column layout */
+        .products-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .category {
+            padding: 1.5rem 1.2rem;
+        }
+
+        .category h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            border-left: 5px solid #ffb347;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .product-item {
+            background: rgba(10, 14, 23, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,240,0.08);
+        }
+
+        .product-item:hover {
+            transform: translateY(-3px);
+            background: rgba(30, 40, 65, 0.8);
+            border-color: rgba(255,180,70,0.5);
+            box-shadow: 0 12px 25px -10px rgba(0,0,0,0.5);
+        }
+
+        .product-info {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .product-name {
+            background: linear-gradient(145deg, #fff, #ffe0b5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .price-badge {
+            background: rgba(0,0,0,0.5);
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-buy {
+            background: linear-gradient(95deg, #2b2f4e, #1a1e36);
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #FFE6B3;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,200,100,0.3);
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(95deg, #3e4270, #2a2f55);
+            transform: scale(1.02);
+            color: white;
+            border-color: #ffb347;
+            box-shadow: 0 4px 12px rgba(255,160,50,0.3);
+        }
+
+        /* Garansi & info sections */
+        .info-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            flex: 1;
+            min-width: 220px;
+            padding: 1.2rem;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            border-left: 3px solid #ffaa44;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .system-beli {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-weight: 500;
+            margin: 1rem 0;
+        }
+
+        .footer-contact {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.4);
+            border-radius: 2rem;
+        }
+
+        hr {
+            border-color: rgba(255,180,100,0.3);
+            margin: 0.8rem 0;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem 1rem 2rem;
+            }
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            .btn-buy {
+                align-self: flex-end;
+            }
+            .title-glow {
+                font-size: 1.4rem;
+            }
+        }
+        .highlight {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .ress-emoj {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-orb"></div>
+<div class="bg-orb2"></div>
+
+<div class="container">
+    <!-- Header Brand -->
+    <div class="glass-card store-header">
+        <div class="title-glow">🎰 『 𝗝𝗔𝗦𝗧𝗘𝗕 𝗥𝗜𝗘𝗟𝗟 𝗦𝗧𝗢𝗥𝗘 』 🎰</div>
+        <div class="subhead">🐟 UBUR - UBUR IKAN LELE 🐟</div>
+        <div class="tagline">
+            🔥 Gabut? 𝗚𝗔𝗖𝗛𝗔 𝗝𝗔𝗦𝗧𝗘𝗕 𝗔𝗝𝗔 𝗟𝗘𝗘 🔥<br>
+            ✨ Siapa tau sekali spin langsung DAPET AKUN GG / SULTAN / BERMAX 💎
+        </div>
+        <div style="font-size: 0.9rem; background: rgba(0,0,0,0.3); border-radius: 2rem; padding: 0.5rem;">
+            ⚡ Banyak yang awalnya cuma coba paket kecil<br> eh malah repeat order karena dapet yang gacor 😱
+        </div>
+    </div>
+
+    <!-- List Produk Utama: Dua Kategori -->
+    <div class="products-wrapper">
+        <!-- Kategori VIP -->
+        <div class="glass-card category">
+            <h2>💫 𝗟𝗜𝗦𝗧 𝗝𝗔𝗦𝗧𝗘𝗕 𝗩𝗜𝗜𝗣 💫</h2>
+            <div class="product-grid" id="vip-products">
+                <!-- item akan di-generate dengan JS atau manual, lebih baik manual untuk kontrol penuh -->
+                <!-- 3K • 130 RESS 🔥 -->
+                <div class="product-item">
+                    <div class="product-info">
+                        <span class="product-name">3K • 130 RESS 🔥</span>
+                        <span class="price-badge">🔥 HOT</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyProduct('Paket 3K (130 RESS)')">🛒 BELI</button>
+                </div>
+                <!-- 5K • 200 RESS 🔥 -->
+                <div class="product-item">
+                    <div class="product-info">
+                        <span class="product-name">5K • 200 RESS 🔥</span>
+                        <span class="price-badge">🔥 VIP</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyProduct('Paket 5K (200 RESS)')">🛒 BELI</button>
+                </div>
+                <!-- 7K • 250 RESS 🔥 -->
+                <div class="product-item">
+                    <div class="product-info">
+                        <span class="product-name">7K • 250 RESS 🔥</span>
+                        <span class="price-badge">⭐ BEST</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyProduct('Paket 7K (250 RESS)')">🛒 BELI</button>
+                </div>
+                <!-- 10K • 350 RESS 🔥 -->
+                <div class="product-item">
+                    <div class="product-info">
+                        <span class="product-name">10K • 350 RESS 🔥</span>
+                        <span class="price-badge">🔥 MURNI</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyProduct('Paket 10K (350 RESS)')">🛒 BELI</button>
+                </div>
+                <!-- 15K • 450 RESS 🔥 -->
+                <div class="product-item">
+                    <div class="product-info">
+                        <span class="product-name">15K • 450 RESS 🔥</span>
+                        <span class="price-badge">💎 SULTAN</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyProduct('Paket 15K (450 RESS)')">🛒 BELI</button>
+                </div>
+                <!-- 20K • 600 RESS 🔥 -->
+                <div class="product-item">
+                    <div class="product-info">
+                        <span class="product-name">20K • 600 RESS 🔥</span>
+                        <span class="price-badge">👑 LEGEND</span>
+                    </div>
+                    <button class="btn-buy" onclick="buyProduct('Paket 20K (600 RESS)')">🛒 BELI</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kategori Panel & Tim -->
+        <div class="glass-card category">
+            <h2>🏢 𝗟𝗜𝗦𝗧 𝗣𝗔𝗡𝗘𝗟 & 𝗧𝗜𝗠 𝗝𝗔𝗦𝗧𝗘𝗕</h2>
+            <div class="product-grid" id="panel-products">
+                <div class="product-item"><div class="product-info"><span class="product-name">PT Jasteb : 5K</span></div><button class="btn-buy" onclick="buyProduct('PT Jasteb (5K)')">🛒 BELI</button></div>
+                <div class="product-item"><div class="product-info"><span class="product-name">Admin PT Jasteb : 10K</span></div><button class="btn-buy" onclick="buyProduct('Admin PT Jasteb (10K)')">🛒 BELI</button></div>
+                <div class="product-item"><div class="product-info"><span class="product-name">Buy Panel Jasteb : 5K</span></div><button class="btn-buy" onclick="buyProduct('Buy Panel Jasteb (5K)')">🛒 BELI</button></div>
+                <div class="product-item"><div class="product-info"><span class="product-name">Own Jasteb : 15K</span></div><button class="btn-buy" onclick="buyProduct('Own Jasteb (15K)')">🛒 BELI</button></div>
+                <div class="product-item"><div class="product-info"><span class="product-name">Admin Own : 20K</span></div><button class="btn-buy" onclick="buyProduct('Admin Own (20K)')">🛒 BELI</button></div>
+                <div class="product-item"><div class="product-info"><span class="product-name">Team Jasteb : 25K</span></div><button class="btn-buy" onclick="buyProduct('Team Jasteb (25K)')">🛒 BELI</button></div>
+                <div class="product-item"><div class="product-info"><span class="product-name">Admin Team : 30K</span></div><button class="btn-buy" onclick="buyProduct('Admin Team (30K)')">🛒 BELI</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GARANSI + BONUS SECTION -->
+    <div class="info-section">
+        <div class="info-card">
+            <h3>🛡 𝗚𝗔𝗥𝗔𝗡𝗦𝗜 𝗥𝗜𝗘𝗟𝗟 𝗦𝗧𝗢𝗥𝗘</h3>
+            <p>✔ Buy 7K+ (VIP) ➜ Jika belum hoki <span class="highlight">DIGANTI 300 RESS (1X)</span></p>
+            <p>✔ Buy 27K+ (VIP) ➜ Jika belum hoki <span class="highlight">DIGANTI SAMPAI DAPET</span></p>
+            <p>🔓 FREE JEBOLIN VDA</p>
+            <p>💦 RESS MURNI, FRESH & DERES</p>
+            <p>⚡ PROSES AMAN + FAST RESPON</p>
+        </div>
+        <div class="info-card">
+            <h3>🎲 𝗝𝗔𝗦𝗧𝗘𝗕 = 𝗚𝗔𝗠𝗘 𝗛𝗢𝗞𝗜</h3>
+            <p>Sekali hoki bisa langsung cuan gede / dapet akun mahal 💸</p>
+            <hr>
+            <h3>⚙ 𝗦𝗬𝗦𝗧𝗘𝗠 𝗕𝗘𝗟𝗜</h3>
+            <p>💸 TF ➜ Kirim Gmail ➜ Proses ➜ Done ✅</p>
+        </div>
+        <div class="info-card">
+            <h3>📩 MINAT? LANGSUNG PM ADMIN</h3>
+            <p>🕒 TRX ON 24 JAM BY RIELL STORE 🔥</p>
+            <p style="margin-top: 0.5rem;">💬 Klik tombol BELI di setiap produk untuk order otomatis via WhatsApp</p>
+            <p style="font-size:0.8rem; opacity:0.8;">⭐ Contoh pesan: "Bang Beli [nama produk] harga berapa? (order otomatis lewat website)"</p>
+        </div>
+    </div>
+
+    <!-- Tambahan teks promosi / extra sesuai prompt -->
+    <div class="system-beli">
+        🎯 𝗣𝗥𝗢𝗠𝗢 𝗦𝗣𝗘𝗦𝗜𝗔𝗟 : Buy 7K+ dapat garansi tukar 300 RESS jika kurang hoki!<br>
+        🔥 Buy 27K+ garansi FULL sampai dapat jackpot! Langsung repeat order jadi sultan.
+    </div>
+
+    <div class="footer-contact">
+        ⚡ JASTEB RIELL STORE — GACHA SERVER HOKI ⚡ <br>
+        📲 Order otomatis via tombol di atas | 0895-6301-24904
+    </div>
+</div>
+
+<script>
+    // Nomor tujuan dalam format internasional (0895630124904 -> 62895630124904)
+    const WA_PHONE = "62895630124904";
+
+    // Fungsi untuk membeli produk: membuka WhatsApp dengan pesan otomatis
+    // Teks yang diinginkan: "Bang Beli [nama_produk] harga berapa? (order otomatis lewat website)"
+    // Sesuai contoh: Bang Beli Jasteb sesuai nama produk / bang beli PT jasteb harga berapa
+    function buyProduct(productName) {
+        // Buat pesan custom sesuai format yang diminta
+        let message = `Bang Beli ${productName} harga berapa? (order otomatis lewat website)`;
+        // Encode untuk URL
+        const encodedMessage = encodeURIComponent(message);
+        const waUrl = `https://wa.me/${WA_PHONE}?text=${encodedMessage}`;
+        // Buka link WhatsApp di tab baru
+        window.open(waUrl, '_blank');
+    }
+
+    // Opsional: menambahkan efek tambahan atau logging (tidak wajib)
+    // Tambahkan sentuhan interaktif bahwa tombol sudah diarahkan ke WA
+    console.log("Ready! Klik tombol beli untuk order otomatis ke WhatsApp RieLL Store");
+</script>
+
+<!-- Pastikan semua produk sudah memiliki tombol buy dengan nama produk yang tepat,
+     termasuk juga tambahan penjelasan di setiap produk sesuai daftar awal.
+     Semua produk dari prompt telah disertakan: 
+     VIP: 3K,5K,7K,10K,15K,20K ; Panel: PT Jasteb, Admin PT, Buy Panel, Own, Admin Own, Team, Admin Team.
+     Background keren + animasi, tombol buy langsung ke nomor 0895630124904 dengan pesan otomatis.
+     Teks buy mengikuti permintaan: contoh 'Bang Beli Jasteb sesuai nama produk' atau 'bang beli PT jasteb harga berapa' -->
+</body>
+</html>
